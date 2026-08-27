@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>True Balance — one tap to your next workout</title>
+<meta name="description" content="A strength training app that decides your next workout for you — balanced across every muscle over a rolling week, filtered to your equipment, and sized to the time you have.">
+<link rel="icon" href="assets/icon.png">
+<meta property="og:title" content="True Balance">
+<meta property="og:description" content="One tap to your next workout. Balanced across every muscle, scaled to your time, kit and recovery.">
+<meta property="og:image" content="assets/icon.png">
+<meta property="og:type" content="website">
+<style>
+  /* Palette taken from the app itself — BalanceTheme and the icon. */
+  :root {
+    --bg-deep:    #081F1A;   /* icon edge      */
+    --bg-mid:     #14453A;   /* icon centre    */
+    --mint:       #2E9E7A;   /* arcGreen       */
+    --mint-bright:#5CE0A8;   /* arcGreenBright */
+    --coral:      #E85A48;   /* arcCoral       */
+    --coral-soft: #FF9678;   /* arcCoralBright */
+    --accent:     #2E7A66;   /* AccentColor    */
+    --paper:      #F2F2F7;   /* LaunchBackground */
+    --ink:        #10221D;
+    --ink-soft:   #4C5F59;
+    --rule:       rgba(16,34,29,.10);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { width: min(1080px, 100% - 3rem); margin-inline: auto; }
+  h1, h2, h3 { line-height: 1.15; letter-spacing: -.02em; margin: 0; }
+
+  /* ── Hero ─────────────────────────────────────────────────────────────── */
+  .hero {
+    background:
+      radial-gradient(120% 90% at 50% 0%, var(--bg-mid) 0%, var(--bg-deep) 70%);
+    color: #fff;
+    padding: 5.5rem 0 6rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  /* The two arcs from the icon, echoed as a wash behind the hero. */
+  .hero::before, .hero::after {
+    content: ""; position: absolute; top: -20%; width: 46vw; height: 140%;
+    border-radius: 50%; filter: blur(90px); opacity: .17; pointer-events: none;
+  }
+  .hero::before { left: -18vw; background: var(--mint-bright); }
+  .hero::after  { right: -18vw; background: var(--coral-soft); }
+  .hero > * { position: relative; }
+
+  .app-icon {
+    width: 104px; height: 104px; border-radius: 23%;
+    box-shadow: 0 18px 44px rgba(0,0,0,.42);
+    display: block; margin: 0 auto 1.75rem;
+  }
+  .hero h1 { font-size: clamp(2.4rem, 6vw, 3.9rem); font-weight: 700; }
+  .tagline {
+    font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+    color: #CFE6DD; margin: 1rem auto 0; max-width: 34ch;
+  }
+  .lede {
+    margin: 2rem auto 0; max-width: 56ch;
+    color: #A9C7BD; font-size: 1.02rem;
+  }
+  .badge {
+    display: inline-block; margin-top: 2.5rem; padding: .55rem 1.15rem;
+    border: 1px solid rgba(92,224,168,.42); border-radius: 999px;
+    color: var(--mint-bright); font-size: .85rem; letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  /* ── Sections ─────────────────────────────────────────────────────────── */
+  section { padding: 4.5rem 0; }
+  .eyebrow {
+    text-transform: uppercase; letter-spacing: .11em;
+    font-size: .76rem; font-weight: 600; color: var(--accent);
+    margin-bottom: .7rem;
+  }
+  h2 { font-size: clamp(1.6rem, 3.6vw, 2.3rem); }
+  .section-lede { color: var(--ink-soft); max-width: 62ch; margin-top: 1rem; }
+
+  /* ── The bar that explains the idea ───────────────────────────────────── */
+  .explain { background: #fff; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .split { display: grid; gap: 3rem; grid-template-columns: 1fr; align-items: center; }
+  @media (min-width: 860px) { .split { grid-template-columns: 1.05fr .95fr; gap: 4.5rem; } }
+
+  .bars { display: grid; gap: 1rem; margin-top: .5rem; }
+  .bar-row { display: grid; grid-template-columns: 5.5rem 1fr 3rem; gap: .85rem; align-items: center; font-size: .9rem; }
+  .bar-track { height: 10px; border-radius: 999px; background: rgba(16,34,29,.09); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+  .bar-num { color: var(--ink-soft); font-variant-numeric: tabular-nums; font-size: .84rem; text-align: right; }
+  .behind .bar-num { color: var(--coral); font-weight: 600; }
+
+  /* ── Features ─────────────────────────────────────────────────────────── */
+  .grid { display: grid; gap: 1.25rem; grid-template-columns: 1fr; margin-top: 2.5rem; }
+  @media (min-width: 700px)  { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  .card {
+    background: #fff; border: 1px solid var(--rule); border-radius: 18px;
+    padding: 1.6rem 1.5rem;
+  }
+  .card h3 { font-size: 1.06rem; margin-bottom: .45rem; }
+  .card p { margin: 0; color: var(--ink-soft); font-size: .95rem; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: .5rem; vertical-align: 1px; }
+
+  /* ── Screens ──────────────────────────────────────────────────────────── */
+  .screens { background: var(--bg-deep); color: #fff; }
+  .screens .section-lede { color: #9DBDB2; }
+  .shots { display: grid; gap: 2rem; grid-template-columns: 1fr; margin-top: 3rem; }
+  @media (min-width: 760px) { .shots { grid-template-columns: repeat(3, 1fr); } }
+  .shot img {
+    width: 100%; border-radius: 20px; display: block;
+    border: 1px solid rgba(255,255,255,.10);
+    box-shadow: 0 22px 50px rgba(0,0,0,.42);
+  }
+  .shot p { color: #9DBDB2; font-size: .89rem; margin: 1rem 0 0; text-align: center; }
+
+  /* ── Safety ───────────────────────────────────────────────────────────── */
+  .safety {
+    background: #fff; border: 1px solid var(--rule);
+    border-left: 4px solid var(--coral); border-radius: 14px;
+    padding: 1.6rem 1.75rem; margin-top: 2rem;
+  }
+  .safety p { margin: 0; color: var(--ink-soft); }
+  .safety p + p { margin-top: .9rem; }
+
+  /* ── Footer ───────────────────────────────────────────────────────────── */
+  footer {
+    background: var(--bg-deep); color: #8FB0A5;
+    padding: 3.5rem 0; font-size: .9rem;
+    border-top: 1px solid rgba(255,255,255,.07);
+  }
+  footer a { color: var(--mint-bright); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  .foot-row { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; align-items: center; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="app-icon" src="assets/icon.png" alt="True Balance app icon">
+  <h1>True Balance</h1>
+  <p class="tagline">One tap to your next workout.</p>
+  <p class="lede">
+    You never pick a muscle group, never build a routine, never wonder if you've
+    skipped legs again. Tap once and the session is there — chosen, ordered and
+    loaded.
+  </p>
+  <span class="badge">Coming soon to the App Store</span>
+</header>
+
+<section class="explain">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">How it decides</p>
+      <h2>It builds from whatever you've neglected</h2>
+      <p class="section-lede">
+        Most apps hand you a template and hope you stick to it. True Balance keeps
+        a rolling seven-day picture of your training across ten muscle groups,
+        each with its own weekly set target. Every set you log credits the muscles
+        it actually worked — then the next session is built from whatever is
+        furthest behind.
+      </p>
+      <p class="section-lede">
+        The guarantee is <strong>weekly, not daily</strong>. One workout may lean
+        push or legs, but nothing is allowed to quietly fall behind.
+      </p>
+    </div>
+    <div class="bars" aria-hidden="true">
+      <div class="bar-row"><span>Chest</span><span class="bar-track"><span class="bar-fill" style="width:58%;background:#E85A48"></span></span><span class="bar-num">7/12</span></div>
+      <div class="bar-row"><span>Back</span><span class="bar-track"><span class="bar-fill" style="width:100%;background:#4C99EB"></span></span><span class="bar-num">12/12</span></div>
+      <div class="bar-row"><span>Shoulders</span><span class="bar-track"><span class="bar-fill" style="width:80%;background:#FAAD3D"></span></span><span class="bar-num">8/10</span></div>
+      <div class="bar-row"><span>Quads</span><span class="bar-track"><span class="bar-fill" style="width:62%;background:#47BF8C"></span></span><span class="bar-num">7.5/12</span></div>
+      <div class="bar-row behind"><span>Calves</span><span class="bar-track"><span class="bar-fill" style="width:4%;background:#9EA8B8"></span></span><span class="bar-num">0/6</span></div>
+      <div class="bar-row"><span>Core</span><span class="bar-track"><span class="bar-fill" style="width:100%;background:#EBC759"></span></span><span class="bar-num">10.5/8</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">What it does</p>
+    <h2>Built around your actual life</h2>
+    <div class="grid">
+      <article class="card">
+        <h3><span class="dot" style="background:var(--mint)"></span>Weights that progress themselves</h3>
+        <p>Hit the top of your rep range on every working set and the load goes up next time. Miss it and the weight holds. No spreadsheet, no arguing with yourself at the rack.</p>
+      </article>
+      <article class="card">
+        <h3><span class="dot" style="background:var(--mint)"></span>Only what you can actually do</h3>
+        <p>Tell it what equipment you have and 113 exercises are filtered to the ones you can genuinely perform — barbell, dumbbells, bands, or nothing at all.</p>
+      </article>
+      <article class="card">
+        <h3><span class="dot" style="background:var(--mint)"></span>The places you train</h3>
+        <p>Save your gym, your home setup, and somewhere for a week away. Switch place and the equipment switches with it, so a hotel week never produces a barbell session.</p>
+      </article>
+      <article class="card">
+        <h3><span class="dot" style="background:var(--mint)"></span>Sized to the time you have</h3>
+        <p>Set your session length and it budgets against the clock — warm-up, training and cool-down — and tells you plainly when it had to trim something to fit.</p>
+      </article>
+      <article class="card">
+        <h3><span class="dot" style="background:var(--mint)"></span>Guided, set by set</h3>
+        <p>A rest timer, and a Lock Screen and Dynamic Island card showing your current set and time remaining — so your phone stays in your pocket between sets.</p>
+      </article>
+      <article class="card">
+        <h3><span class="dot" style="background:var(--mint)"></span>Your split, if you want one</h3>
+        <p>Full body, upper/lower, or push/pull/legs. Choose one and everything else still runs inside the day — deficits pick the movements, recovery orders them.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="screens">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--mint-bright)">A look inside</p>
+    <h2>Everything about today, on one screen</h2>
+    <p class="section-lede">No tab-hunting. The session, why it was chosen, and what it costs you in time.</p>
+    <div class="shots">
+      <figure class="shot"><img src="assets/today.png" alt="The Today screen showing the session, its length and the plan"><p>Today — the session, decided</p></figure>
+      <figure class="shot"><img src="assets/progress.png" alt="The Progress screen showing weekly muscle balance"><p>Progress — what you've neglected</p></figure>
+      <figure class="shot"><img src="assets/workout.png" alt="Logging a set during a workout"><p>Guided set logging</p></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Where it draws the line</p>
+    <h2>It watches for trouble</h2>
+    <p class="section-lede">
+      A short check-in before each session sets the day's volume and load. Flag
+      sharp pain in a joint and every movement loading that joint disappears from
+      the plan. Report anything cardiac-adjacent and suggestions pause until
+      you've acknowledged it. Nothing is ever removed silently.
+    </p>
+    <div class="safety">
+      <p><strong>True Balance is a fitness app, not a clinician.</strong> It can't see you, can't watch your form, and knows only what you tell it. It does not teach technique, and its suggestions are produced by software from the answers you give it.</p>
+      <p>Every figure it shows — calories, estimated one-rep max, readiness — is an estimate from a formula, not a measurement. If anything about your health is uncertain, speak to a qualified professional before you start.</p>
+    </div>
+  </div>
+</section>
+
+<section class="explain">
+  <div class="wrap">
+    <p class="eyebrow">The deal</p>
+    <h2>Private, and free</h2>
+    <p class="section-lede">
+      No account to create. No email address. No advertising, no subscription,
+      and no paid tier — every feature is simply in the app. Your training data
+      lives on your device and in your own private iCloud, and goes nowhere else.
+      It is never sold and never shared.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <span>&copy; 2026 [LEGAL ENTITY NAME]</span>
+    <span><a href="support.html">Support</a> &nbsp;·&nbsp; <a href="https://github.com/Venkata-Maniteja/True-Balance">GitHub</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
