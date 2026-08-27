@@ -10,14 +10,13 @@ GitHub Pages from `main`.
 Colours are taken from the app itself: `BalanceTheme` in
 `BalanceKit/Sources/BalanceUI/Theme.swift` and the app icon.
 
-## Before this goes on the App Store listing
+`terms.html` and `privacy.html` are generated from the app's own Markdown in
+`BalanceKit/Sources/BalanceDomain/Resources/` — the same files the app displays —
+so the web copy and the in-app copy cannot disagree. Regenerate with
+`scripts/mdpage.py` in the app repo after editing the Markdown.
 
-Two placeholders are live on the published pages and must be filled in:
+## Known issue
 
-- `[SUPPORT EMAIL]` in `support.html` — the address users will actually write to.
-- `[LEGAL ENTITY NAME]` in both footers — must match the App Store copyright
-  field and the entity named in the app's Terms of Use.
-
-A privacy policy page is **not** here yet, because the app's `Privacy.md` still
-has unfilled placeholders of its own. Apple requires a privacy policy URL before
-submission.
+Both legal pages still carry their **draft banner**: "has not been reviewed by a
+lawyer. Do not ship." That text is live and visible. It should come out once the
+documents have been reviewed, and before the URLs go on the App Store listing.
