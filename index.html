@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>True Balance — one tap to your next workout</title>
-<meta name="description" content="A strength training app that decides your next workout for you — balanced across every muscle over a rolling week, filtered to your equipment, and sized to the time you have.">
+<meta name="description" content="A strength training app that decides your next workout for you — balanced across every muscle over a rolling week, filtered to your equipment, and sized to the time you have. With progression packs, and a coach that runs entirely on your phone.">
 <link rel="icon" href="assets/icon.png">
 <meta property="og:title" content="True Balance">
 <meta property="og:description" content="One tap to your next workout. Balanced across every muscle, scaled to your time, kit and recovery.">
@@ -112,6 +112,56 @@
   .card p { margin: 0; color: var(--ink-soft); font-size: .95rem; }
   .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: .5rem; vertical-align: 1px; }
 
+  /* ── The pack ladder ──────────────────────────────────────────────────── */
+  .ladder-title {
+    margin: 0 0 .3rem; font-size: .95rem; font-weight: 600;
+  }
+  .ladder-title span { color: var(--ink-soft); font-weight: 400; }
+  .ladder { margin-top: .5rem; }
+  .rung {
+    display: grid; grid-template-columns: 1.5rem 1fr; gap: .9rem;
+    padding: .8rem 0; border-bottom: 1px solid var(--rule);
+  }
+  .rung:last-child { border-bottom: 0; }
+  .rung .mark {
+    width: 1.05rem; height: 1.05rem; border-radius: 50%;
+    border: 2px solid rgba(16,34,29,.18); margin-top: .22rem;
+  }
+  .rung.done .mark { background: var(--mint); border-color: var(--mint); }
+  .rung.now .mark  { border-color: var(--accent); box-shadow: inset 0 0 0 3px var(--accent); }
+  .rung h4 { margin: 0; font-size: .97rem; font-weight: 600; }
+  .rung.done h4, .rung.done p { opacity: .5; }
+  .rung p { margin: .15rem 0 0; color: var(--ink-soft); font-size: .87rem; }
+  .rung .target { color: var(--accent); font-weight: 600; }
+
+  /* ── The coach exchange ───────────────────────────────────────────────── */
+  .chat { display: grid; gap: .7rem; margin-top: .5rem; }
+  .bubble {
+    border-radius: 16px; padding: .8rem 1.05rem;
+    font-size: .93rem; line-height: 1.55; max-width: 92%;
+  }
+  .bubble.you { background: var(--accent); color: #fff; justify-self: end; }
+  .bubble.coach { background: #fff; border: 1px solid var(--rule); justify-self: start; }
+  .plan-card {
+    background: #fff; border: 1px solid var(--rule); border-radius: 14px;
+    padding: .85rem 1rem; justify-self: start; max-width: 92%;
+  }
+  .plan-card .row { display: flex; justify-content: space-between; gap: 1rem; font-size: .89rem; }
+  .plan-card .row + .row { margin-top: .4rem; }
+  .plan-card .why { color: var(--ink-soft); font-size: .82rem; margin: .55rem 0 0; }
+  .plan-card .add {
+    display: inline-block; margin-top: .7rem; font-size: .8rem; font-weight: 600;
+    color: var(--accent); border: 1px solid rgba(46,122,102,.35);
+    border-radius: 999px; padding: .3rem .8rem;
+  }
+  .on-device {
+    display: inline-flex; align-items: center; gap: .5rem;
+    margin-top: 1.4rem; padding: .5rem 1rem;
+    border: 1px solid rgba(46,122,102,.3); border-radius: 999px;
+    color: var(--accent); font-size: .84rem; font-weight: 600;
+  }
+  .requires { color: var(--ink-soft); font-size: .84rem; margin-top: 1.4rem; }
+
   /* ── Screens ──────────────────────────────────────────────────────────── */
   .screens { background: var(--bg-deep); color: #fff; }
   .screens .section-lede { color: #9DBDB2; }
@@ -165,7 +215,7 @@
       <h2>It builds from whatever you've neglected</h2>
       <p class="section-lede">
         Most apps hand you a template and hope you stick to it. True Balance keeps
-        a rolling seven-day picture of your training across ten muscle groups,
+        a rolling seven-day picture of your training across eleven muscle groups,
         each with its own weekly set target. Every set you log credits the muscles
         it actually worked — then the next session is built from whatever is
         furthest behind.
@@ -197,7 +247,7 @@
       </article>
       <article class="card">
         <h3><span class="dot" style="background:var(--mint)"></span>Only what you can actually do</h3>
-        <p>Tell it what equipment you have and 113 exercises are filtered to the ones you can genuinely perform — barbell, dumbbells, bands, or nothing at all.</p>
+        <p>Tell it what equipment you have and 153 exercises are filtered to the ones you can genuinely perform — barbell, dumbbells, bands, or nothing at all.</p>
       </article>
       <article class="card">
         <h3><span class="dot" style="background:var(--mint)"></span>The places you train</h3>
@@ -215,6 +265,103 @@
         <h3><span class="dot" style="background:var(--mint)"></span>Your split, if you want one</h3>
         <p>Full body, upper/lower, or push/pull/legs. Choose one and everything else still runs inside the day — deficits pick the movements, recovery orders them.</p>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="explain">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Packs</p>
+      <h2>Six things you can't do yet</h2>
+      <p class="section-lede">
+        A first pull-up. A first dip. Twenty push-ups, a handstand push-up, a
+        pistol squat, a bar muscle-up. Each one is a six-stage progression that
+        runs <strong>alongside</strong> your ordinary training, not instead of
+        it — start one today and your Tuesday is still your Tuesday.
+      </p>
+      <p class="section-lede">
+        You move up when you earn it, never on a schedule. A stage ends when you
+        hit its number twice, because hitting it once is a good day and hitting
+        it twice is a capability. If life gets in the way, pause — a pack keeps
+        your place indefinitely.
+      </p>
+    </div>
+    <div>
+      <p class="ladder-title">Your First Pull-Up <span>— stage 3 of 6</span></p>
+      <div class="ladder">
+        <div class="rung done">
+          <span class="mark" aria-hidden="true"></span>
+          <div><h4>1. Hang on</h4><p>Dead hangs and scapular pulls. Most people who can't do a pull-up can't hang for thirty seconds either.</p></div>
+        </div>
+        <div class="rung done">
+          <span class="mark" aria-hidden="true"></span>
+          <div><h4>2. Row your bodyweight</h4><p>A horizontal pull at a load you can actually control.</p></div>
+        </div>
+        <div class="rung now">
+          <span class="mark" aria-hidden="true"></span>
+          <div><h4>3. Own the descent</h4><p>You're stronger lowering than lifting, always. <span class="target">Target: 20s flexed-arm hang</span></p></div>
+        </div>
+        <div class="rung">
+          <span class="mark" aria-hidden="true"></span>
+          <div><h4>4. Take the band away</h4><p>Full range, on the lightest assistance that gets you five.</p></div>
+        </div>
+        <div class="rung">
+          <span class="mark" aria-hidden="true"></span>
+          <div><h4>5. The first rep</h4><p>Singles, fully rested. One good rep beats three scrappy ones.</p></div>
+        </div>
+        <div class="rung">
+          <span class="mark" aria-hidden="true"></span>
+          <div><h4>6. Three in a row</h4><p>One rep is a moment. Three is a pull-up you own.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">The coach</p>
+      <h2>Ask it why</h2>
+      <p class="section-lede">
+        Once you've logged a hundred sessions, the app reads all of them and you
+        can start asking questions. Not general advice — answers about your
+        training, quoting your own numbers back at you, because a claim you
+        can't check is just a confident opinion.
+      </p>
+      <p class="section-lede">
+        It knows what's stalled, what's under-trained and how reliably you
+        actually show up. Suggest something and it arrives as a card you can put
+        straight into today's session.
+      </p>
+      <p class="section-lede">
+        The wait is the point. Below about a hundred sessions there is no
+        eight-week trend to read and no plateau to compare against — a coach
+        that answers anyway is just guessing about your body.
+      </p>
+      <span class="on-device">Runs entirely on your phone</span>
+      <p class="requires">
+        Needs iOS 26 and a device that supports Apple Intelligence. Everything
+        else in True Balance works without it.
+      </p>
+    </div>
+    <div>
+      <div class="chat">
+        <div class="bubble you">Why has my bench stopped moving?</div>
+        <div class="bubble coach">
+          Your best has sat at 82.5&nbsp;kg for nine weeks, and in that time
+          you've benched flat every session — no incline, no dips. Your triceps
+          are also running four sets under target most weeks, which is usually
+          where a flat press gives out.
+        </div>
+        <div class="plan-card">
+          <div class="row"><strong>Close-Grip Bench Press</strong><span>3 × 6–8</span></div>
+          <div class="row"><strong>Overhead Triceps Extension</strong><span>3 × 10–12</span></div>
+          <p class="why">Long head of the triceps, which nothing you're currently doing trains at length.</p>
+          <span class="add">+ Add to today's session</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
