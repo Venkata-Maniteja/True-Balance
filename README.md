@@ -5,7 +5,9 @@ GitHub Pages from `main`.
 
 - `index.html` — landing page (App Store *Marketing URL*)
 - `support.html` — support page (App Store *Support URL*)
-- `assets/` — app icon and screenshots
+- `assets/` — app icon, App Store badge, and framed screenshots
+
+The app is live: [True Balance on the App Store](https://apps.apple.com/app/true-balance/id6794672930).
 
 Colours are taken from the app itself: `BalanceTheme` in
 `BalanceKit/Sources/BalanceUI/Theme.swift` and the app icon.

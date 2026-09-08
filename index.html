@@ -10,6 +10,7 @@
 <meta property="og:description" content="One tap to your next workout. Balanced across every muscle, scaled to your time, kit and recovery.">
 <meta property="og:image" content="assets/icon.png">
 <meta property="og:type" content="website">
+<meta name="apple-itunes-app" content="app-id=6794672930">
 <style>
   /* Palette taken from the app itself — BalanceTheme and the icon. */
   :root {
@@ -71,12 +72,22 @@
     margin: 2rem auto 0; max-width: 56ch;
     color: #A9C7BD; font-size: 1.02rem;
   }
-  .badge {
-    display: inline-block; margin-top: 2.5rem; padding: .55rem 1.15rem;
-    border: 1px solid rgba(92,224,168,.42); border-radius: 999px;
-    color: var(--mint-bright); font-size: .85rem; letter-spacing: .04em;
-    text-transform: uppercase;
+  .store-link {
+    display: inline-block; margin-top: 2.4rem; line-height: 0;
   }
+  .store-link.on-paper { margin-top: 1.75rem; }
+  .store-badge {
+    height: 54px; width: auto; display: block;
+    filter: drop-shadow(0 10px 24px rgba(0,0,0,.28));
+  }
+  .hero .store-badge {
+    /* Official black badge inverted to the white variant Apple uses on dark backgrounds. */
+    filter: invert(1) drop-shadow(0 10px 24px rgba(0,0,0,.35));
+  }
+  .store-note {
+    margin: .9rem 0 0; color: #8FB0A5; font-size: .88rem;
+  }
+  .store-note.on-paper { color: var(--ink-soft); }
 
   /* ── Sections ─────────────────────────────────────────────────────────── */
   section { padding: 4.5rem 0; }
@@ -165,14 +176,16 @@
   /* ── Screens ──────────────────────────────────────────────────────────── */
   .screens { background: var(--bg-deep); color: #fff; }
   .screens .section-lede { color: #9DBDB2; }
-  .shots { display: grid; gap: 2rem; grid-template-columns: 1fr; margin-top: 3rem; }
-  @media (min-width: 760px) { .shots { grid-template-columns: repeat(3, 1fr); } }
+  .shots {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 1.5rem 1.15rem; margin-top: 3rem;
+  }
+  .shot { flex: 0 0 250px; width: 250px; max-width: 100%; margin: 0; }
   .shot img {
     width: 100%; border-radius: 20px; display: block;
     border: 1px solid rgba(255,255,255,.10);
     box-shadow: 0 22px 50px rgba(0,0,0,.42);
   }
-  .shot p { color: #9DBDB2; font-size: .89rem; margin: 1rem 0 0; text-align: center; }
 
   /* ── Safety ───────────────────────────────────────────────────────────── */
   .safety {
@@ -205,7 +218,10 @@
     skipped legs again. Tap once and the session is there — chosen, ordered and
     loaded.
   </p>
-  <span class="badge">Coming soon to the App Store</span>
+  <a class="store-link" href="https://apps.apple.com/app/true-balance/id6794672930">
+    <img class="store-badge" src="assets/download-on-the-app-store.svg" width="160" height="54" alt="Download on the App Store">
+  </a>
+  <p class="store-note">Free on the App Store · iPhone · iOS 17</p>
 </header>
 
 <section class="explain">
@@ -370,12 +386,16 @@
 <section class="screens">
   <div class="wrap">
     <p class="eyebrow" style="color:var(--mint-bright)">A look inside</p>
-    <h2>Everything about today, on one screen</h2>
-    <p class="section-lede">No tab-hunting. The session, why it was chosen, and what it costs you in time.</p>
+    <h2>The app as it ships</h2>
+    <p class="section-lede">The same screens as the App Store listing — the coach, the packs, the anatomy, and the session you actually tap.</p>
     <div class="shots">
-      <figure class="shot"><img src="assets/today.png" alt="The Today screen showing the session, its length and the plan"><p>Today — the session, decided</p></figure>
-      <figure class="shot"><img src="assets/progress.png" alt="The Progress screen showing weekly muscle balance"><p>Progress — what you've neglected</p></figure>
-      <figure class="shot"><img src="assets/workout.png" alt="Logging a set during a workout"><p>Guided set logging</p></figure>
+      <figure class="shot"><img src="assets/coach.png" alt="Coach home: an on-device AI strength coach that already knows your training"></figure>
+      <figure class="shot"><img src="assets/packs.png" alt="Progression packs, including Your First Pull-Up running alongside ordinary training"></figure>
+      <figure class="shot"><img src="assets/anatomy.png" alt="Chest anatomy with upper, mid and lower heads mapped to coverage"></figure>
+      <figure class="shot"><img src="assets/today.png" alt="Today screen with the session decided, timed, and ready to start"></figure>
+      <figure class="shot"><img src="assets/progress.png" alt="Progress screen showing muscle coverage, a stalled lift, and consistency"></figure>
+      <figure class="shot"><img src="assets/workout.png" alt="Logging a working set of push-ups during a workout"></figure>
+      <figure class="shot"><img src="assets/coach-chat.png" alt="Coach chat answering why a squat has stalled, with a movement to add"></figure>
     </div>
   </div>
 </section>
@@ -407,13 +427,17 @@
       lives on your device and in your own private iCloud, and goes nowhere else.
       It is never sold and never shared.
     </p>
+    <a class="store-link on-paper" href="https://apps.apple.com/app/true-balance/id6794672930">
+      <img class="store-badge" src="assets/download-on-the-app-store.svg" width="160" height="54" alt="Download on the App Store">
+    </a>
+    <p class="store-note on-paper">Free · iPhone · iOS 17</p>
   </div>
 </section>
 
 <footer>
   <div class="wrap foot-row">
     <span>&copy; 2026 11244558 Canada Inc.</span>
-    <span><a href="support.html">Support</a> &nbsp;·&nbsp; <a href="terms.html">Terms</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy</a></span>
+    <span><a href="https://apps.apple.com/app/true-balance/id6794672930">App Store</a> &nbsp;·&nbsp; <a href="support.html">Support</a> &nbsp;·&nbsp; <a href="terms.html">Terms</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy</a></span>
   </div>
 </footer>
 
